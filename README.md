@@ -1,11 +1,30 @@
-<div align="center">
+# 🎬 Hinglish Sub Translator
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Translate any English subtitles into Hinglish (Roman Hindi) — free, right in your browser.**
 
-  <h1>Built with AI Studio</h2>
+🔗 **Live site:** https://ok9992197-svg.github.io/Hinglish-Sub-Translator-/
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## What it does
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- 📂 Upload a `.srt` subtitle file, or paste subtitle text
+- 🔄 Converts common English words and full dialogues into natural Hinglish
+  - *"I don't know what happened"* → *"Mujhe nahi pata kya hua"*
+  - *"Thank you so much. I love you."* → *"Bahut bahut dhanyavaad. Main tumse pyaar karta hoon."*
+- ⏱️ Timings and subtitle numbers stay exactly the same
+- ⬇️ Download the translated `.srt` — ready to use in any video player
+- 👀 Side-by-side preview of original vs Hinglish
 
-</div>
+## How it works
+
+A built-in dictionary of 250+ common subtitle words and 60+ full phrases —
+no server, no API key, no sign-up. Names and unknown words pass through
+unchanged, just like real spoken Hinglish. Everything runs 100% in the
+browser; your subtitle files never leave your device.
+
+## Tech
+
+Plain HTML, CSS and JavaScript — no build step. Hosted on GitHub Pages.
+
+## Run locally
+
+Open `index.html` in any browser. That's it.

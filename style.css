@@ -1,0 +1,69 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #14100c;
+  color: #f5ead9;
+  min-height: 100vh;
+}
+header {
+  text-align: center;
+  padding: 28px 16px 10px;
+}
+.logo { font-size: 44px; }
+h1 {
+  font-size: 1.7rem;
+  background: linear-gradient(90deg, #ffb347, #ff7847);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 6px 0;
+}
+.tagline { color: #cdbb9d; font-size: .98rem; }
+main { max-width: 760px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: #1f1a14;
+  border: 1px solid #3a2f22;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 22px rgba(0,0,0,.35);
+}
+.card h2 { font-size: 1.1rem; margin-bottom: 12px; color: #ffb347; }
+textarea {
+  width: 100%;
+  background: #12100d;
+  color: #f5ead9;
+  border: 1px solid #453723;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: .92rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+textarea:focus { outline: 2px solid #ff7847; }
+button {
+  border: none; border-radius: 999px; cursor: pointer;
+  font-weight: 700; font-size: .98rem; padding: 12px 20px;
+  transition: transform .06s ease, opacity .2s;
+}
+button:active { transform: scale(.97); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+.primary {
+  background: linear-gradient(135deg, #ffb347, #ff7847);
+  color: #241505; width: 100%; margin-top: 12px;
+}
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.row .primary { width: auto; flex: 1; margin-top: 0; }
+.ghost, .filebtn {
+  background: #2b2318; color: #ffd9a0; border: 1px solid #57431f;
+  border-radius: 999px; padding: 12px 18px; font-weight: 600; font-size: .95rem; cursor: pointer;
+}
+.filebtn { display: inline-block; }
+.stats { margin-top: 10px; color: #9fe8b1; font-size: .92rem; min-height: 1.2em; }
+#previewList { display: flex; flex-direction: column; gap: 10px; max-height: 480px; overflow-y: auto; }
+.pv { background: #171310; border: 1px solid #33291d; border-radius: 12px; padding: 10px 12px; }
+.pv .t { color: #ffb347; font-size: .8rem; font-family: ui-monospace, monospace; margin-bottom: 4px; }
+.pv .o { color: #b8a888; font-size: .92rem; }
+.pv .h { color: #fff3dd; font-size: .98rem; font-weight: 600; margin-top: 2px; }
+.info p { color: #d8c9ab; line-height: 1.65; font-size: .95rem; }
+footer { text-align: center; padding: 18px; color: #8d7c5f; font-size: .88rem; }

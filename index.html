@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hinglish Sub Translator — English Subtitles ko Hinglish Me Badlo</title>
+<meta name="description" content="Free online tool: paste or upload English subtitles (.srt) and get them translated into Hinglish (Roman Hindi). Download the translated .srt file instantly.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">🎬</div>
+  <h1>Hinglish Sub Translator</h1>
+  <p class="tagline">English subtitles ko <b>Hinglish</b> (Roman Hindi) me badlo — bilkul free, koi sign-up nahi</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1️⃣ Apne subtitles daalo</h2>
+    <div class="row">
+      <label class="filebtn">📂 .srt file upload karo
+        <input type="file" id="fileInput" accept=".srt,.txt" hidden>
+      </label>
+      <button id="sampleBtn" class="ghost">🎞️ Sample subtitles load karo</button>
+    </div>
+    <textarea id="inputText" rows="9" placeholder="Yahan English subtitles paste karo (SRT format ya sirf lines)…"></textarea>
+    <button id="translateBtn" class="primary">🔄 Hinglish me Translate karo</button>
+    <p id="stats" class="stats"></p>
+  </section>
+
+  <section class="card">
+    <h2>2️⃣ Hinglish result</h2>
+    <textarea id="outputText" rows="9" readonly placeholder="Translated subtitles yahan aayenge…"></textarea>
+    <div class="row">
+      <button id="downloadBtn" class="primary" disabled>⬇️ Translated file Download karo</button>
+      <button id="copyBtn" class="ghost" disabled>📋 Copy karo</button>
+    </div>
+  </section>
+
+  <section class="card" id="previewCard" hidden>
+    <h2>👀 Preview (Original vs Hinglish)</h2>
+    <div id="previewList"></div>
+  </section>
+
+  <section class="card info">
+    <h2>ℹ️ Ye kaise kaam karta hai?</h2>
+    <p>Ye ek <b>dictionary-based</b> translator hai — roz-marra ke English words aur common dialogues Hinglish me badal jate hain. Naam (names) aur jo words dictionary me nahi hain, wo waise ke waise rehte hain — bilkul asli Hinglish ki tarah, jahan Hindi-English mix hota hai. Timing aur subtitle numbers bilkul same rehte hain, isliye downloaded .srt seedha kisi bhi video player me chalega.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Made with ❤️ — Hinglish Sub Translator</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
