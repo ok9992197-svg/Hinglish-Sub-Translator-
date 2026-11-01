@@ -6,12 +6,12 @@
 
 ## What it does
 
-- 📂 Upload a `.srt` subtitle file, or paste subtitle text
+- 📂 Upload a `.srt` **or `.vtt`** subtitle file, or paste subtitle text
 - 🔄 Converts common English words and full dialogues into natural Hinglish
   - *"I don't know what happened"* → *"Mujhe nahi pata kya hua"*
   - *"Thank you so much. I love you."* → *"Bahut bahut dhanyavaad. Main tumse pyaar karta hoon."*
 - ⏱️ Timings and subtitle numbers stay exactly the same
-- ⬇️ Download the translated `.srt` — ready to use in any video player
+- ⬇️ Download the translated file in the **same format you uploaded** (SRT → SRT, VTT → VTT) — ready to use in any video player or website
 - 👀 Side-by-side preview of original vs Hinglish
 
 ## How it works

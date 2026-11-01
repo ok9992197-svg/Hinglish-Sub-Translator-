@@ -251,19 +251,26 @@ function translateTextLine(line) {
   return out;
 }
 
-// ---------- SRT handling ----------
-function parseSRT(text) {
-  const blocks = text.replace(/\r\n/g, "\n").split(/\n\s*\n/);
+// ---------- SRT / VTT handling ----------
+const TIME_RE = /\d{1,2}:\d{2}:\d{2}[.,]\d{3}\s*-->|\d{2}:\d{2}[.,]\d{3}\s*-->/;
+
+function parseSubtitles(text) {
+  const clean = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
+  const isVTT = /^\s*WEBVTT/.test(clean);
+  const blocks = clean.split(/\n\s*\n/);
   const entries = [];
-  let isSRT = false;
-  for (const block of blocks) {
-    const lines = block.split("\n").map((l) => l.trim()).filter((l) => l !== "");
+  let timed = false;
+  for (const rawBlock of blocks) {
+    let lines = rawBlock.split("\n").map((l) => l.trim()).filter((l) => l !== "");
     if (!lines.length) continue;
-    const timeIdx = lines.findIndex((l) => l.includes("-->"));
+    if (isVTT && /^WEBVTT/.test(lines[0])) lines = lines.slice(1); // header line
+    if (!lines.length) continue;
+    if (isVTT && (lines[0].startsWith("NOTE") || lines[0] === "STYLE" || lines[0] === "REGION")) continue;
+    const timeIdx = lines.findIndex((l) => TIME_RE.test(l));
     if (timeIdx >= 0) {
-      isSRT = true;
+      timed = true;
       entries.push({
-        index: timeIdx > 0 ? lines[0] : String(entries.length + 1),
+        index: timeIdx > 0 ? lines.slice(0, timeIdx).join("\n") : (isVTT ? null : String(entries.length + 1)),
         time: lines[timeIdx],
         text: lines.slice(timeIdx + 1).join("\n")
       });
@@ -271,14 +278,17 @@ function parseSRT(text) {
       entries.push({ index: null, time: null, text: lines.join("\n") });
     }
   }
-  return { entries, isSRT };
+  const format = isVTT ? "vtt" : (timed ? "srt" : "txt");
+  return { entries, format };
 }
 
-function buildSRT(entries) {
-  return entries.map((e) => {
-    if (e.time) return e.index + "\n" + e.time + "\n" + e.text;
+function buildOutput(entries, format) {
+  const body = entries.map((e) => {
+    if (e.time) return (e.index ? e.index + "\n" : "") + e.time + "\n" + e.text;
     return e.text;
-  }).join("\n\n") + "\n";
+  }).join("\n\n");
+  if (format === "vtt") return "WEBVTT\n\n" + body + "\n";
+  return body + "\n";
 }
 
 const SAMPLE = `1
@@ -323,16 +333,16 @@ $("translateBtn").addEventListener("click", () => {
   const input = $("inputText").value;
   if (!input.trim()) { $("stats").textContent = "⚠️ Pehle subtitles daalo ya sample load karo."; return; }
   lastStats = { lines: 0, changed: 0 };
-  const { entries, isSRT } = parseSRT(input);
-  outputMode = isSRT ? "srt" : "txt";
+  const { entries, format } = parseSubtitles(input);
+  outputMode = format;
   parsedCache = entries.map((e) => {
     const translatedLines = e.text.split("\n").map((l) => { lastStats.lines++; return translateTextLine(l); });
     return { ...e, originalText: e.text, text: translatedLines.join("\n") };
   });
-  $("outputText").value = buildSRT(parsedCache).trim();
+  $("outputText").value = buildOutput(parsedCache, outputMode).trim();
   $("downloadBtn").disabled = false;
   $("copyBtn").disabled = false;
-  $("stats").textContent = "✅ Ho gaya! " + parsedCache.length + " subtitle blocks, " + lastStats.changed + " lines Hinglish me badli gayi.";
+  $("stats").textContent = "✅ Ho gaya! " + parsedCache.length + " subtitle blocks (" + outputMode.toUpperCase() + " format), " + lastStats.changed + " lines Hinglish me badli gayi.";
   // Preview (max 60)
   const list = $("previewList");
   list.innerHTML = "";
@@ -352,7 +362,7 @@ $("downloadBtn").addEventListener("click", () => {
   const blob = new Blob([$("outputText").value + "\n"], { type: "text/plain;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = outputMode === "srt" ? "subtitles-hinglish.srt" : "subtitles-hinglish.txt";
+  a.download = "subtitles-hinglish." + outputMode;
   a.click();
   URL.revokeObjectURL(a.href);
 });
